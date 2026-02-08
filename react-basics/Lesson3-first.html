@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //   function Counter() {
+      //     const [count, setCount] = React.useState(0);
+      //     function ClickHandler() {
+      //       setCount(count + 1);
+      //     }
+      //     const curr =
+      //       count == 1 ? (
+      //         <button onClick={ClickHandler}>Clicked {count} time</button>
+      //       ) : (
+      //         <button onClick={ClickHandler}>Clicked {count} times</button>
+      //       );
+      //     return <>{curr}</>;
+      //   }
+      function Button() {
+        const [count, setCount] = React.useState(0);
+        function ClickHandler() {
+          setCount(count + 1);
+        }
+        const curr =
+          count == 1 ? (
+            <button onClick={ClickHandler}>Clicked {count} time</button>
+          ) : (
+            <button onClick={ClickHandler}>Clicked {count} times</button>
+          );
+        // function display() {
+        //   console.log("Clicked");
+        // }
+        function ResetHandler() {
+          setCount(0);
+        }
+        return (
+          <>
+            {curr}
+            {curr}
+            <button onClick={ResetHandler}>Reset</button>
+          </>
+        );
+      }
+      function App() {
+        return <Button />;
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>

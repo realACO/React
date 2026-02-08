@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script type="text/babel">
+      const button = <button>Good Job</button>;
+      const container = document.querySelector(".js-container");
+      const paragraph = <p>My Name is ashish</p>;
+      ReactDOM.createRoot(container).render(button);
+      ReactDOM.createRoot(container).render(paragraph);
+      const div = (
+        <div>
+          <p>Cotton socks</p>
+          <p>Price: $10</p>
+          <button>Add to Cart</button>
+        </div>
+      );
+      ReactDOM.createRoot(container).render(div);
+    </script>
+    <!-- <script type="text/babel">
+      const costSocks = 10;
+      const Tshirt = 8;
+      //   const productcost = <p>Product cost: ${costSocks + Tshirt}</p>;
+      //   console.log(productcost);
+      const productcost = costSocks + Tshirt;
+      const shippingcost = 5;
+      const div1 = (
+        <div>
+          <p>Product cost: ${productcost}</p>
+          <p>Shipping cost: ${shippingcost}</p>
+          <p>total cost: ${productcost + shippingcost}</p>
+          <button>Place Your order</button>
+        </div>
+      );
+
+      const today = dayjs().format("MMMM D");
+      console.log(today);
+      const displayy = <p>Today is {today}</p>;
+      //   ReactDOM.createRoot(container).render(displayy);
+
+      const timee = dayjs().format("HH:mm:ss");
+      console.log(timee);
+      ReactDOM.createRoot(container).render(displayy);
+    </script> -->
+    <script type="text/babel">
+      const root = ReactDOM.createRoot(container);
+      //   const timee = dayjs().format("HH:mm:ss");
+      //   const temp = <p>Current time: {timee}</p>;
+      //   ReactDOM.createRoot(container).render(temp);
+
+      setInterval(() => {
+        const timee = dayjs().format("HH:mm:ss");
+        const temp = <p>Current time: {timee}</p>;
+        root.render(temp);
+      }, 1000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2059 @@
+lesson 1
+
+In this lesson:
+1. React = external library that helps us create websites easier
+2. Load the React external library
+3. Set up React and use .render()
+4. Reviewed basics of HTML and JavaScript
+5. JSX = enhanced version of JavaScript
+6. Created elements directly with JSX
+7. Insert values into JSX elements
+
+
+react is a external library that help make website easier
+you can add js to a website using script tag in html file 
+
+you can add js to a html pagre in 3 ways
+inside script tag directly write the code
+or 
+save the js code in external file and in the src attribute of the script tag paste the link of the directory of the filr
+or
+use external urls and paste it inside the script tag this is called external library
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Courses');
+    </script>
+  </body>
+</html>
+
+
+react is a external library that we use inside our code
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+these two line loads react to your html page
+
+why there are two external library
+react is used for both mobile application and the web application
+for using react in web application we need to load 
+react and reactDOM
+
+for using react in mobile applications we need to load
+react and reactNative
+-------------------------------------------------------------------------------------------------
+
+how to use react
+const container = document.querySelector('.js-container');
+ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Courses');
+
+these two line sets up react
+the first line extracts an element from the html file
+the second line use that extracted element
+everything that we create with react will be displayed inside that element
+
+react keeps things organized, react will only affect its contained and nothig else around it
+
+one feature of react is .render
+it is used to display something
+
+
+------------------------------------------------------------------------------------------
+display one, multiple elements using div and all
+
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <!-- loads web application react code -->
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!-- another external library called babel
+    bable is known as javascript compiler it translates other langyages to javascript
+    while using react we use a enhanced version of javascript called jsx javascript XMl
+    we can embedd html in it too
+    our web browser dosent understand jsx
+    need to translate jsx into javaScript
+    how to use bable to convert jsx to js
+    1.load bable
+    2.when we want to translate something to javascript we in the script tag add a attribute type="text/babel"
+    -->
+
+    <script type="text/babel">
+      const button = <button>hello</button>;
+      const container = document.querySelector(".js-container");
+      const paragraph = <p>paragraph of text </p>;
+      ReactDOM.createRoot(container).render(
+        "Welcome to SuperSimpleDev React Courses",
+      ); //render displays stuff
+      ReactDOM.createRoot(container).render(button); //render displays stuff
+      ReactDOM.createRoot(container).render(paragraph);
+      //only one thing can be rendered inside one container at a time
+      //we cant add multiple variables inside render, or we cant save multiple elements inside the a same variable
+      //in order to display multiple element we use the div tag
+      const div = (
+        <div>
+          <button>hello</button>
+          <p>paragraph of text </p>
+        </div>
+      );
+      //put it inside the bracket to make it a little good to see
+
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>
+------------------------------------------------------------------------------------
+how react helpls us make website easier
+
+very natural- we can create our own tags and put it inside js
+errors are easier to find in jsx code
+we can insert value inside any jsx code of html elements
+and many more that we will discuss later
+
+like
+const div = (
+  <div>
+    <button>hello</button>
+    <p>paragraph of text {2+2}</p>
+  </div>
+);
+----------------------------------------------------------------------------------------
+exercise
+Recommended: create a copy of react-basics.html to do these exercises.
+la. Using React, display a button on the website with the text
+"Good job!" inside the button.
+1b. using React, display a paragraph with the text "My name is [NAME]"
+on the website (replace [NAME] with your name).
+lc. Create the design on the right and display it on the
+website using React.
+Cotton socks
+Price: $10
+Add to Cart
+ld. You buy 1 pack of socks for $10 and 2 T-shirts for $8 each. Using
+JavaScript, calculate the total cost of this order, save it in a
+variable named productCost, and display it in the Console.
+• Elements Console
+Sources
+O Y Filter
+26
+le. Continuing from ld, insert the productCost variable into a paragraph
+element, create the design below, and display it on the website.
+Product cost: $
+Note: replace _ and insert the productCost variable.
+1f. Continuing from le, let's pretend the shipping cost is $5. Save this in a
+variable named shippingcost, calculate the total cost using JavaScript
+(productcost + shippingcost), and display the results on the website
+using the design below:
+Product cost: $—A.-
+Shipping cost: $ B
+Total cost: $-...C...-
+Place your order
+Note: replace A and insert productcost,
+replace B and insert shippingcost,
+replace C and insert the total cost.
+
+1g. We're going to load the DayJS external library on the website (DayJS
+is an external library that helps us work with dates easier).
+• To load DayJS, create a <script> above your code, and load the IJRL:
+https://unpkg.com/supersimpledev/dayjs.js
+• After DayJS is loaded, use the code: dayjs().format('MMMM D' )
+to get the current date. Display
+this result in the console.
+1h. Continuing from lg, insert the date in a paragraph element, and
+display it on the website in this format:
+Today is August 28
+
+
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      const button = <button>Good Job</button>;
+      const container = document.querySelector(".js-container");
+      const paragraph = <p>My Name is ashish</p>;
+      ReactDOM.createRoot(container).render(button);
+      ReactDOM.createRoot(container).render(paragraph);
+      const div = (
+        <div>
+          <p>Cotton socks</p>
+          <p>Price: $10</p>
+          <button>Add to Cart</button>
+        </div>
+      );
+      ReactDOM.createRoot(container).render(div);
+
+      
+    </script>
+  </body>
+</html>
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script type="text/babel">
+      const button = <button>Good Job</button>;
+      const container = document.querySelector(".js-container");
+      const paragraph = <p>My Name is ashish</p>;
+      ReactDOM.createRoot(container).render(button);
+      ReactDOM.createRoot(container).render(paragraph);
+      const div = (
+        <div>
+          <p>Cotton socks</p>
+          <p>Price: $10</p>
+          <button>Add to Cart</button>
+        </div>
+      );
+      ReactDOM.createRoot(container).render(div);
+    </script>
+    <!-- <script type="text/babel">
+      const costSocks = 10;
+      const Tshirt = 8;
+      //   const productcost = <p>Product cost: ${costSocks + Tshirt}</p>;
+      //   console.log(productcost);
+      const productcost = costSocks + Tshirt;
+      const shippingcost = 5;
+      const div1 = (
+        <div>
+          <p>Product cost: ${productcost}</p>
+          <p>Shipping cost: ${shippingcost}</p>
+          <p>total cost: ${productcost + shippingcost}</p>
+          <button>Place Your order</button>
+        </div>
+      );
+
+      const today = dayjs().format("MMMM D");
+      console.log(today);
+      const displayy = <p>Today is {today}</p>;
+      //   ReactDOM.createRoot(container).render(displayy);
+
+      const timee = dayjs().format("HH:mm:ss");
+      console.log(timee);
+      ReactDOM.createRoot(container).render(displayy);
+    </script> -->
+    <script type="text/babel">
+      const root = ReactDOM.createRoot(container);
+      //   const timee = dayjs().format("HH:mm:ss");
+      //   const temp = <p>Current time: {timee}</p>;
+      //   ReactDOM.createRoot(container).render(temp);
+
+      setInterval(() => {
+        const timee = dayjs().format("HH:mm:ss");
+        const temp = <p>Current time: {timee}</p>;
+        root.render(temp);
+      }, 1000);
+    </script>
+  </body>
+</html>
+
+
+-------------------------------------------------------------------------------------------
+
+lesson 2
+In this lesson:
+1. Component = a piece of the website
+2. Component = create our own HTML elements
+3. Started the Chatbot Project
+4. Split the Chatbot into
+5. props = make components reusable
+6. Destructuring, Guard Operator (&&)
+7. Code cleanup
+
+components- these are just a piece of a website
+we should split up the site into various pieces so that we can work on a small piece of the website at a time
+conponent name should be in pascal case that is each word should be in caps
+
+
+in jsx all elements needs a closing tag
+no matter what
+<input></input> is same as <input />
+
+
+function ChatInput() {
+        return (
+          <div>
+            <input></input>
+            <button>Send</button>
+          </div>
+        );
+      }
+      //this is called functional component
+      //it stores jsx code in it
+      //must return jsx or null
+
+      const div = (
+        <div>
+          {ChatInput()}
+          <ChatInput></ChatInput>
+          //both of them does the same job
+          //each component can have its own tag
+          //and if there in nothing in it then we can self close it like before
+
+        </div>
+      );
+
+//there is another way to group tags in react other that enclosing them in a div
+it is to do it by using a fragment
+
+<>
+  <input></input>
+  <button>Send</button>
+</>
+
+it will group the tags but wont insert an extra div in it
+
+
+function ChatMessage() {
+  return (
+    <div>
+      hello chatbot
+      <img src="user.png" width="50"></img>
+    </div>
+  );
+}
+
+we used div because we want the chat message to appeare in  a new line
+
+function ChatMessage(props) {
+  const message = props.message;
+  return (
+    <div>
+      {message}
+      <img src="user.png" width="50"></img>
+    </div>
+  );
+}
+
+every componenet has it own obect that can be passed in it called props it consisst
+the attributes given to it in 
+
+function ChatMessage(props) {
+  // const message = props.message;
+  // const sender = props.sender;
+  //const {message}=props;
+  //works the same called destructuring
+  const {message,sender}=props;
+  //can make it muck more shorthanded by destructuring it inside the parameters
+  //can add more that one also
+  if (sender === "user") {
+    return (
+      <div>
+        {message}
+        <img src="user.png" width="50"></img>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <img src="robot.png" width="50"></img>
+      {message}
+    </div>
+  );
+}
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <>
+            <input placeholder="Send a message to ChatBot" size="30"></input>
+            <button>Send</button>
+          </>
+        );
+      }
+
+      function ChatMessage({ message, sender }) {
+        // const message = props.message;
+        // const sender = props.sender;
+
+        // const {message,sender}=props;
+
+        /*
+        if (sender === "user") {
+          return (
+            <div>
+              {message}
+              <img src="user.png" width="50"></img>
+            </div>
+          );
+        }
+        return (
+          <div>
+            <img src="robot.png" width="50"></img>
+            {message}
+          </div>
+        )
+        */
+
+        return (
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50"></img>}
+            {message}
+            {sender === "user" && <img src="user.png" width="50"></img>}
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ChatInput></ChatInput>
+            <ChatMessage message="hello chatbot" sender="user" />
+            <ChatMessage message="Hello! How can I help you?" sender="robot" />
+            <ChatMessage message="can you get me todays date?" sender="user" />
+            <ChatMessage message="Today is February 5" sender="robot" />
+          </>
+        );
+      }
+      // const app = (
+      //we will create the entire  chatbot application and we give this to react so it can use them
+      // );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+
+Exercise
+Lesson 2 Exercises - Components and Props
+Recommended: create a copy of react-basics.html to do these exercises.
+2a. Create an component called App that returns a paragraph with the text:
+"Hello, welcome to my website" inside.
+Then, render this <App>.
+
+2b. Continuing from 2a, in the <App> component, add 2 buttons after
+the paragraph: "Login" and "Sign up"
+Hello, welcome to my website
+- Use a Fragment to group them together
+- Use ( ) to write the JSX on multiple lines
+
+2c. Continuing from 2b, in the <App> component, add 2 text boxes above
+the buttons with the placeholders "Email" and "Password".
+- Lay out the textboxes on separate lines
+using
+- Try adding the attribute
+to the password textbox. This will cover up
+the text as you type
+
+2d. Continuing from 2c, create a new component called LoginForm,
+and move the textboxes and buttons (all the login-related code)
+into this component. Then, inside use to create
+the textboxes and buttons.
+
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function Paragraph() {
+        return <p>Hello, welcome to my website</p>;
+      }
+      function Button() {
+        return (
+          <>
+            <button>Login</button>
+            <button>Sign up</button>
+          </>
+        );
+      }
+      function TextBox() {
+        return (
+          <>
+            <div>
+              <input placeholder="Email"></input>
+            </div>
+            <div>
+              <input placeholder="Password"></input>
+            </div>
+          </>
+        );
+      }
+
+      function LoginForm() {
+        return (
+          <>
+            <Paragraph></Paragraph>
+            <TextBox></TextBox>
+            <Button></Button>
+          </>
+        );
+      }
+      function App() {
+        return <LoginForm></LoginForm>;
+      }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
+
+
+Note: for these next exercises, start again with an empty React website.
+2e. Let's say we're creating an e-commerce app, and one
+of the products is socks. Create an <App> component
+and display the details on the right onto the website:
+
+Cotton socks
+Price: $10.90
+Add to Cart
+
+2f. Display 2 more products on the website: tennis balls and a t-shirt.
+Instead of duplicating the code, create a
+component, and use
+props to make it reusable. Then, display
+3 on the website for
+the socks, tennis balls, and t-shirt.
+
+Tennis balls
+Price: $6.00
+Add to Cart
+
+Plain T-shirt
+Price: $7.99
+Add to Cart
+
+2g. Continuing from 2f, some products can have
+a discount. Add a prop to <ProductDetai1s>
+called discountPrice. If discountPrice exists,
+display it under the original price.
+- Give the socks product a discount price of $5.45
+
+Cotton socks
+Price: $10.90
+Discount price: $5.45
+Add to Cart
+
+2h. If a product has a discountprice also cross out the original price.
+- To cross out text, surround it with the element:
+- Don't cross out the original price if there's no
+discount. To check if discountprice does not exist,
+use ! discountPrice
+- There are several ways to do this exercise. As long
+as you get the final result, you're good!
+
+Cotton socks
+Discount price: $5.45
+Add to Cart
+
+2i. JavaScript has a feature called the ternary operator:
+const result
+= valuel ? value2 :
+value3;
+If valuel is true, then the result is value2. Else, the result is value3.
+- This lets us insert an if-else statement directly in the OSX.
+- Update the previous exercise to use a ternary operator in the OSX.
+
+2j. We'll add an image at the top of each Product. In your browser, go to
+With cotton—socks .png,
+(replace
+supers imple . dev/ images/
+tennis-balls . png, and plain-t-shirt .png). Download the images.
+- In <ProductDetai1s> add an at the top, and add a prop called
+imagesrc. Give the the attribute (this sets the
+src attribute to the value of the imagesrc prop).
+- Then in give each <ProductDetai1s> a prop imagesrc="
+with the file name of the image, like cotton-socks .png)
+(replace
+
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function ProductDetails({ name, price, discountPrice, ImgSrc }) {
+        const pri = discountPrice ? (
+          <p>Discount Price: ${discountPrice}</p>
+        ) : (
+          <p>Price: ${price}</p>
+        );
+        return (
+          <div>
+            <img src={ImgSrc} width="50"></img>
+            <p>{name}</p>
+            {pri}
+            <button>Add to Cart</button>
+          </div>
+        );
+      }
+      function App() {
+        return (
+          <>
+            <ProductDetails
+              name="Cotton Socks"
+              price="10.90"
+              discountPrice="5.45"
+              ImgSrc="cotton-socks.png"
+            />
+            <ProductDetails
+              name="Tennis Balls"
+              price="6.00"
+              ImgSrc="tennis-balls.png"
+            />
+            <ProductDetails
+              name="Plain T-Shirt"
+              price="7.99"
+              ImgSrc="plain-t-shirt.png"
+            />
+          </>
+        );
+      }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
+
+---------------------------------------------------------------------------
+
+lesson 3
+
+<script type="text/babel">
+function ChatInput() {
+  return (
+    <>
+      <input placeholder="Send a message to ChatBot" size="30"></input>
+      <button>Send</button>
+    </>
+  );
+}
+function ChatMessage({ message, sender }) {
+  return (
+    <div>
+      {sender === "robot" && <img src="robot.png" width="50"></img>}
+      {message}
+      {sender === "user" && <img src="user.png" width="50"></img>}
+    </div>
+  );
+}
+function App() {
+  //[] this represent an array
+  // and [{}] the curly bracis represent an object
+  // an object groups replated value together
+  // we will store each message and sender in comma seperaterd ojects
+  const ChatMessages = [
+    {
+      message: "hello chatbot",
+      sender: "user",
+    },
+    {
+      message: "Hello! How can I help you?",
+      sender: "robot",
+    },
+    {
+      message: "can you get me todays date?",
+      sender: "user",
+    },
+    {
+      message: "Today is February 5",
+      sender: "robot",
+    },
+  ];
+  //to use this array of objects we need to map them
+  //using map method and inside in we need to pass a fuction more specefically and arrow function
+  //ans we will store it in a variable called chatMessageComponents
+  //we use it to generate html with js
+  const chatMessageComponents = ChatMessages.map((chatMessage) => {
+    return (
+      <>
+        <ChatMessage
+          message={chatMessage.message}
+          sender={chatMessage.sender}
+        />
+      </>
+    );
+  });
+  //we caan directly embedd this code inside inside our jsx
+  //and we will simply return the stored variable inside {}
+  return (
+    <>
+      <ChatInput></ChatInput>
+      {chatMessageComponents}
+    </>
+  );
+
+  //we can also return this
+  return (
+      <>
+        <ChatInput></ChatInput>
+        {ChatMessages.map((chatMessage) => {
+          return (
+            <>
+              <ChatMessage
+                message={chatMessage.message}
+                sender={chatMessage.sender}
+                key={chatMessage.id}
+              />
+            </>
+          );
+        })}
+      </>
+    );
+}
+const container = document.querySelector(".js-container");
+ReactDOM.createRoot(container).render(<App></App>);
+</script>
+
+
+
+state in react
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //input text box
+      function ChatInput() {
+        return (
+          <>
+            <input placeholder="Send a message to ChatBot" size="30"></input>
+            <button>Send</button>
+          </>
+        );
+      }
+
+      //used to arrange message and image according to the user
+      function ChatMessage({ message, sender }) {
+        return (
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50"></img>}
+            {message}
+            {sender === "user" && <img src="user.png" width="50"></img>}
+          </div>
+        );
+      }
+
+      //state is basically the data connected to html
+      //when we update the it updates the html
+      //it manages what messages are send
+      function ChatMessages() {
+        //chatMessages is just a anormal variable when we update chatMessages it wont update the html
+        //so we conver it to state so that we can update the html too
+        const array = React.useState([
+          {
+            message: "hello chatbot",
+            sender: "user",
+            id: "id1",
+          },
+          {
+            message: "Hello! How can I help you?",
+            sender: "robot",
+            id: "id2",
+          },
+          {
+            message: "can you get me todays date?",
+            sender: "user",
+            id: "id3",
+          },
+          {
+            message: "Today is February 5",
+            sender: "robot",
+            id: "id4",
+          },
+        ]);
+        //const [chatMessages, setchatMessages] = array;
+        // const chatMessages = array[0];
+        // const setChatMessages = array[1];
+        const chatMessages = array[0];
+        //current data or current state
+        const setChatMessages = array[1];
+        //the second value of this array is the function that updates the data
+        //in react we should not update the data directly instead we should use this function to update the data
+        //if we use this funtion to update data the react will also update the html
+        //also known as the updater function
+        function sendMessage() {
+          // console.log("send message");
+          // chatMessages.push({
+          //   message: "test",
+          //   sender: "user",
+          //   id: crypto.randomUUID(), //this generated a unique id string every time this code is run
+          // });
+          // console.log(chatMessages);
+          //this update the data ddirectly so now we use the updater function
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: "test",
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ]);//using spread operator to copy the chatMessages array
+        }
+        //onclick is known as the event and sendMessage is known as  the event handler
+        //event prop must be in camel case forst letter small rest capital
+        return (
+          //inside onClick we should not run the event handler function
+          //we should just give the fnuction to the event handler onClick
+          <>
+            <button onClick={sendMessage}>Send Message</button>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <>
+                  <ChatMessage
+                    message={chatMessage.message}
+                    sender={chatMessage.sender}
+                    key={chatMessage.id}
+                  />
+                </>
+              );
+            })}
+          </>
+        );
+      }
+      function App() {
+        return (
+          <>
+            <ChatInput></ChatInput>
+            <ChatMessages />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+
+//practice button and set
+const [chatMessages, setchatMessages] = array;
+const chatMessages = array[0];
+const setChatMessages = array[1];
+function sendMessage() {
+  setChatMessages([
+    ...chatMessages,
+    {
+      message: "test",
+      sender: "user",
+      id: crypto.randomUUID(),
+    },
+  ]);
+}
+
+
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //input text box in the html
+      function ChatInput({ chatMessages, setChatMessages }) {
+
+        //we use state for this purpose
+        //inputtext is the before state
+        //and setChatMessages is the function provided by the react that is used to change tge input text
+        const [inputText, setInputText] = React.useState("");
+
+
+        //this fuction is connected to an event hat track changes there and on the occurence of that event returnthe final value
+        function saveInputText(event) {
+          setInputText(event.target.value);
+          //in react we should use state to save data that changes over time
+        }
+
+        //it makes the copy of the given array and add another object to it
+        //in the 
+        function sendMessage() {
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ]);
+        }
+
+        the final return value combines the setInputText and sendMessage to it 
+        return (
+          <>
+            <input
+              placeholder="Send a message to ChatBot"
+              size="30"
+              onChange={saveInputText}
+            ></input>
+            <button onClick={sendMessage}>Send</button>
+          </>
+        );
+      }
+
+      //used to arrange message and image according to the user
+      function ChatMessage({ message, sender }) {
+        return (
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50"></img>}
+            {message}
+            {sender === "user" && <img src="user.png" width="50"></img>}
+          </div>
+        );
+      }
+
+      //it manages what messages are send
+      function ChatMessages({ chatMessages }) {
+        return (
+          <>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <>
+                  <ChatMessage
+                    message={chatMessage.message}
+                    sender={chatMessage.sender}
+                    key={chatMessage.id}
+                  />
+                </>
+              );
+            })}
+          </>
+        );
+      }
+      function App() {
+        //we upliftes the state of the array so we can use it in chatinput and chatMessages
+        const [chatMessages, setChatMessages] = React.useState([
+          {
+            message: "hello chatbot",
+            sender: "user",
+            id: "id1",
+          },
+          {
+            message: "Hello! How can I help you?",
+            sender: "robot",
+            id: "id2",
+          },
+          {
+            message: "can you get me todays date?",
+            sender: "user",
+            id: "id3",
+          },
+          {
+            message: "Today is February 5",
+            sender: "robot",
+            id: "id4",
+          },
+        ]);
+
+        //finally we return combined app
+        return (
+          <>
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            ></ChatInput>
+            <ChatMessages chatMessages={chatMessages} />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //input text box
+      function ChatInput({ chatMessages, setChatMessages }) {
+        const [inputText, setInputText] = React.useState("");
+
+        function saveInputText(event) {
+          setInputText(event.target.value);
+          //in react we should use state to save data that changes over time
+        }
+
+        function sendMessage() {
+          const newChatMessages = [
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ];
+          setChatMessages(newChatMessages);
+
+          //chatBot is a external library we have loaded
+          //it has a function called response which will generate approiprite response for our mesaage
+          //it take a simpke message as out input
+          const response = Chatbot.getResponse(inputText);
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+            },
+          ]);
+
+          setInputText("");
+        }
+
+        return (
+          <>
+            <input
+              placeholder="Send a message to ChatBot"
+              size="30"
+              onChange={saveInputText}
+              value={inputText}
+            ></input>
+            <button onClick={sendMessage}>Send</button>
+          </>
+        );
+      }
+
+      //used to arrange message and image according to the user
+      function ChatMessage({ message, sender }) {
+        return (
+          <div>
+            {sender === "robot" && <img src="robot.png" width="50"></img>}
+            {message}
+            {sender === "user" && <img src="user.png" width="50"></img>}
+          </div>
+        );
+      }
+      //it manages what messages are send
+      function ChatMessages({ chatMessages }) {
+        return (
+          <>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <>
+                  <ChatMessage
+                    message={chatMessage.message}
+                    sender={chatMessage.sender}
+                    key={chatMessage.id}
+                  />
+                </>
+              );
+            })}
+          </>
+        );
+      }
+      function App() {
+        const [chatMessages, setChatMessages] = React.useState([
+          {
+            message: "hello chatbot",
+            sender: "user",
+            id: "id1",
+          },
+          {
+            message: "Hello! How can I help you?",
+            sender: "robot",
+            id: "id2",
+          },
+          {
+            message: "can you get me todays date?",
+            sender: "user",
+            id: "id3",
+          },
+          {
+            message: "Today is February 5",
+            sender: "robot",
+            id: "id4",
+          },
+        ]);
+
+        return (
+          <>
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            ></ChatInput>
+            <ChatMessages chatMessages={chatMessages} />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+<!-- 
+state is another way that react helps us create library
+update the state react will automatically update the website
+In this lesson:
+1. Save the data (using arrays and objects)
+2. Generate the HTML (using .map() and key prop)
+3. Make it interactive, using onclick and onChange
+4. State = data that changes over time,
+and is connected to the HTML
+5. Updater function = update the state and update the HTML
+6. Array Destructuring
+7. Lifting the State Up = share state between components
+8. Made interactive
+9. Got responses from the Chatbot
+  -->
+
+
+Exercise
+Lesson 3 Exercises - State and Event Handlers
+Recommended: start with an empty React website to do these exercises.
+We'll create a simple counter app.
+Clicked 0 times
+3a. Create a button with the text "Clicked O times". When you click this
+button, display "Clicked" in the console. (Hint: use onclick)
+
+3b. Using React. usestate( save a count. The count should have an
+initial value of O, and React . usestate( ) should return 2 values:
+count (the current data) and setCount (the updater function).
+Update the text in the button so it displays the count instead of O.
+• When clicking the button, use the updater function to increase
+the count by 1. Click the button a few times to test your code.
+
+3c. Update the text in the button so that if count is equal to 1, the text is
+"Clicked 1 time" instead of "Clicked 1 times".
+Clicked 0 times
+
+3d. Separate the counter into a component. Then, use this component to
+create 2 counters on the website. Click both counters a few times to
+test it. Notice, each counter can have a different count.
+Clicked 0 times Aicked 0 times
+
+3e. Make both counters display the same count. You can do this by lifting
+the state up, and sharing it between the counters.
+Clicked 0 times Clicked 0 times
+
+3f. Create a Reset button that resets the count to O for all counters.
+Clicked 0 times Clicked 0 times Reset
+
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //   function Counter() {
+      //     const [count, setCount] = React.useState(0);
+      //     function ClickHandler() {
+      //       setCount(count + 1);
+      //     }
+      //     const curr =
+      //       count == 1 ? (
+      //         <button onClick={ClickHandler}>Clicked {count} time</button>
+      //       ) : (
+      //         <button onClick={ClickHandler}>Clicked {count} times</button>
+      //       );
+      //     return <>{curr}</>;
+      //   }
+      function Button() {
+        const [count, setCount] = React.useState(0);
+        function ClickHandler() {
+          setCount(count + 1);
+        }
+        const curr =
+          count == 1 ? (
+            <button onClick={ClickHandler}>Clicked {count} time</button>
+          ) : (
+            <button onClick={ClickHandler}>Clicked {count} times</button>
+          );
+        // function display() {
+        //   console.log("Clicked");
+        // }
+        function ResetHandler() {
+          setCount(0);
+        }
+        return (
+          <>
+            {curr}
+            {curr}
+            <button onClick={ResetHandler}>Reset</button>
+          </>
+        );
+      }
+      function App() {
+        return <Button />;
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+
+We'll create a display-as-you-type app.
+3g. Start from an empty React website and create an <input> and a
+As you type in the <input>, the text you type should also appear in
+the <p> with "Hello " in front of it. (Hint: use onChange, save the text in
+state, and insert it in the OSX).
+Type a name here
+Hello
+
+3h. Add 2 buttons beside the <input>, "Reset" and "Example"
+When clicking the Reset button, it removes the text in the <input>
+When clicking the Example button, it sets an example text in the
+<input>, like "Alice" (or any name you want).
+Type a name ere
+Hello
+Reset Example
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        const [inputText, setInputText] = React.useState("");
+        function saveInputtext(event) {
+          setInputText(event.target.value);
+        }
+        function ResetHandler() {
+          setInputText("");
+        }
+        function ExampleHandler() {
+          setInputText("ASHISH");
+        }
+        return (
+          <>
+            <input
+              value={inputText}
+              onChange={saveInputtext}
+              placeholder="type your name here"
+              size="30"
+            ></input>
+            <button onClick={ResetHandler}>Reset</button>
+            <button onClick={ExampleHandler}>Example</button>
+            <p>Hello {inputText}</p>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+
+in the next exercises, to chatbot . html
+3i. Instead of clicking the "Send" button, we can also send a message by
+pressing "Enter" on our keyboard. We'll add this feature to the project.
+• Add a new event prop onKeyDown to the This runs a
+function each time we press a key on our keyboard.
+• The function gets an event parameter, and we can get the key that
+was pressed using event . key
+• If event . key is 'Enter', send the message.
+3j. If we type in the <input> and press "Esc" (or "Escape") it should
+remove the text in the
+• Hint: check if event . key is 'Escape
+Send a message to Chatbot
+Se
+3k. In the real world, the Chatbot does not respond immediately, it takes
+some time to think, and then respond (see the final Chatbot project).
+We'll learn how to handle this situation.
+• Change Chatbot . getResponse to Chatbot . getResponseAsync (for
+this function, the Chatbot thinks for a second, and then responds).
+• Chatbot . getResponseAsync returns a promise (promise = a value
+that is not available yet, but will be available in the future).
+Add await in front of Chatbot . getResponseAsync to wait for it to
+finish (wait for the value to be available before continuing).
+• Add async in front of function sendMessage() (because we can
+only use await inside an async function).
+• As a review, this is a JavaScript feature called async / await
+
+31. Now that we wait for the Chatbot's response, let's improve the app:
+Update the code so it removes the text in the textbox right after
+sending our message (otherwise, the text will stay in the textbox
+for a while, until the response is ready, which doesn't look good).
+• While waiting for the Chatbot's response, display a "Loading..."
+message and remove it after (see final Chatbot project).
+Send a messag to atbot
+Send
+3m. Add an isLoading state to <chatlnput> that represents if it's
+loading (waiting for a response from the chatbot).
+• If it is loading, don't allow sending a new message.
+• Also, don't allow sending a new message if inputText is empty.
+
+        const [isLoading, setisLoading] = React.useState(false);
+
+        async function sendMessage() {
+          if (isLoading || inputText === "") return;
+          setisLoading(true);
+          setInputText("");
+          const newChatMessages = [
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ];
+          setChatMessages(newChatMessages);
+
+          //chatBot is a external library we have loaded
+          //it has a function called response which will generate approiprite response for our mesaage
+          //it take a simpke message as out input
+          const response = await Chatbot.getResponseAsync(inputText);
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+            },
+          ]);
+
+          setInputText("");
+          setisLoading(false);
+        }
+
+----------------------------------------------------------------------------------------
+Lesson 4
+css and useElement functions
+
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <!-- javascript already has a attribute called class so we have to use a attribute called className while using react instead of class -->
+    <style>
+      body {
+        font-family: Arial;
+        margin-top: 0px;
+        margin-bottom: 0px;
+      }
+      .send-button {
+        background-color: rgb(25, 135, 84);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        margin-left: 10px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .chat-input {
+        padding: 12px 20px;
+        border-radius: 10px;
+        border-width: 1px;
+        font-size: 15px;
+        margin-right: 10px;
+        flex-grow: 1;
+      }
+      /* 
+      in order to use flex
+      first we need to make a container around the elemtns and give them a classs
+      give the container display flex
+      use flex-grow:1; on the remaining child tags and containers
+      */
+      .chat-input-container {
+        display: flex;
+        margin-bottom: 60px;
+      }
+
+      /* one way to center elements is to do by using margin lef and right feature */
+      .app-container {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-message-robot {
+        display: flex;
+        justify-content: start;
+        align-items: start;
+      }
+      .chat-message-user {
+        justify-content: end;
+        display: flex;
+        align-items: start;
+      }
+
+      .chat-message-text {
+        background-color: rgb(238, 238, 238);
+        padding: 12px 20px;
+        border-radius: 10px;
+        border-width: 1px;
+        font-size: 15px;
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-bottom: 20px;
+        max-width: 300px;
+      }
+
+      .chat-message-profile {
+        width: 45px;
+      }
+
+      /* 
+      we made the display of the app to flex
+      and then we are using the flex-grow on its sub component like the messgaes
+      so that the messages take up the space of entire column
+      and it will push the chat input to bottom of browser 
+      */
+
+      /*
+      overflow make the page scrollable if it overflows
+      */
+      /*
+       HOooks: hooks let us insert react features into out component
+       react.usestate is a hook
+
+       there are more hooks like
+       useEffect();
+       useRef();
+      */
+      .chat-messages-container {
+        flex-grow: 1;
+        margin-top: 20px;
+        overflow: scroll;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      //input text box
+      function ChatInput({ chatMessages, setChatMessages }) {
+        const [inputText, setInputText] = React.useState("");
+        const [isLoading, setisLoading] = React.useState(false);
+
+        function saveInputText(event) {
+          setInputText(event.target.value);
+          //in react we should use state to save data that changes over time
+        }
+        function handleKeyDown(event) {
+          if (event.key === "Enter") sendMessage();
+          if (event.key === "Escape") setInputText("");
+        }
+
+        async function sendMessage() {
+          if (isLoading || inputText === "") return;
+          setisLoading(true);
+          setInputText("");
+          const newChatMessages = [
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+            },
+          ];
+          setChatMessages(newChatMessages);
+
+          //chatBot is a external library we have loaded
+          //it has a function called response which will generate approiprite response for our mesaage
+          //it take a simpke message as out input
+          const response = await Chatbot.getResponseAsync(inputText);
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+            },
+          ]);
+
+          setInputText("");
+          setisLoading(false);
+        }
+
+        return (
+          <div className="chat-input-container">
+            <input
+              value={inputText}
+              onChange={saveInputText}
+              onKeyDown={handleKeyDown}
+              placeholder="Send a message to ChatBot"
+              size="30"
+              className="chat-input"
+            ></input>
+            <button onClick={sendMessage} className="send-button">
+              Send
+            </button>
+          </div>
+        );
+      }
+
+      //used to arrange message and image according to the user
+      function ChatMessage({ message, sender }) {
+        return (
+          <div
+            className={
+              sender === "robot" ? "chat-message-robot" : "chat-message-user"
+            }
+          >
+            {sender === "robot" && (
+              <img src="robot.png" className="chat-message-profile"></img>
+            )}
+            <div className="chat-message-text">{message}</div>
+            {sender === "user" && (
+              <img src="user.png" className="chat-message-profile"></img>
+            )}
+          </div>
+        );
+      }
+      //it manages what messages are send
+      function ChatMessages({ chatMessages }) {
+        // useEffect lets us run a function after update of change have occure to the component
+        const chatMessagesRef = React.useRef(null);
+
+        React.useEffect(() => {
+          const containerElem = chatMessagesRef.current;
+          if (containerElem) {
+            containerElem.scrollTop = containerElem.scrollHeight;
+          }
+        }, [chatMessages]);
+
+        //scrolltop means how far from the tp should we scroll
+        //and scroll height gives the total height of the elemet
+        //[] ->it is known as dependency array it lets us control when useEffect runs
+        //best pracice is to use depecdency array always
+
+        //in react we should not use the dom directly
+        //we should use react features to do the same
+
+        //and that feature is useRef()
+        //useRef helps us auto matically same a element from html
+        //ref is a container with special react features
+
+        //inside useref first we writethe initial value
+        //and for the tag that we want to reference we go inside its div and use a special tag called ref={} inside the curly bracis we put the variable in which we used useRef
+        return (
+          <div className="chat-messages-container" ref={chatMessagesRef}>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <>
+                  <ChatMessage
+                    message={chatMessage.message}
+                    sender={chatMessage.sender}
+                    key={chatMessage.id}
+                  />
+                </>
+              );
+            })}
+          </div>
+        );
+      }
+      function App() {
+        const [chatMessages, setChatMessages] = React.useState([
+          {
+            message: "hello chatbot",
+            sender: "user",
+            id: "id1",
+          },
+          {
+            message: "Hello! How can I help you?",
+            sender: "robot",
+            id: "id2",
+          },
+          {
+            message: "can you get me todays date?",
+            sender: "user",
+            id: "id3",
+          },
+          {
+            message: "Today is February 5",
+            sender: "robot",
+            id: "id4",
+          },
+        ]);
+
+        return (
+          <div className="app-container">
+            <ChatMessages chatMessages={chatMessages} />
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            ></ChatInput>
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>
+
+In this lesson:
+1. CSS with React
+2. Styled the Chatbot Project
+3. Flexbox = create a flexible layout
+4. Ternary Operator (? :) = if-else statement directly in the JSX
+5. hooks = insert React features into a component
+6. useEffect = run code after component is created or updated
+7. useRef = save an HTML element from the component
+8. Created the auto-scroll feature
+
+
+Lesson 4 Exercises - CSS and Hooks
+Recommended: start with an empty React website to do these exercises.
+4a. Create the button on the right using React and CSS.
+ON
+Use the background color: rgb(25, 135, 84)
+4b. Using React . usestate( save a boolean isButtonon. This will switch
+between true and false when clicking the button. Using
+isButtonOn and the Ternary Operator (? :), switch the text
+between "ON" and "OFF" when clicking the button.
+4c. When the button is "OFF", make it red. (Using the Ternary
+Operator (? : give the button a different className
+and use the background color: rgb(220, 53, 69))
+ON
+OFF
+4d Start rom a new React we Ite an
+create the design on the right. (Hint:
+we already created the HTML elements
+for this design in exercise 2d. You can
+copy the code from 2d or you can start
+from nothing to challenge yourself).
+• Background color: rgb(o, 123, 255)
+4e. Add a button beside the password to
+show / hide the password. (Using State,
+save a boolean showpassword that switches between true and false
+when clicking the button. To show / hide the password, switch the
+password <input>'s type prop between 'password' and 'text t).
+
+4f. We'll create the clock from lesson 1 exercises using hooks:
+• First, load the DayJS external library:
+Current time: 22: 10:46
+https : //unpkg.com/supersimpledev/dayj s . j s
+• Using React. useState() save a string time. To get the current
+time as a string, you can use dayjs() . format( 'HH:mm: ss ' )
+• Using React. useEffect() run this code once after the component
+is created: { } , 1000) (this code runs a
+function every 1000 milliseconds or 1 second).
+• In the function that we give to setlnterval, get the time again
+using dayj s ( ) . format( 'HH:mm : ss ' ) and update the State.
+
+4g. Add console. log( run code ) ; inside setlnterval and check how
+many times it runs. Then, remove the dependency array (t J) from
+React. useEffect() and check how many times it runs.
+
+4h. Create the counter app below (you can use the code for exercise 3c
+as a starting point or start from an empty React website).
+• Note: do not put the counter in a separate component for now.
+• Create a "Reset" button that resets the count to O.
+• Create an "Auto Click" button. When clicked, your code will click
+the counter every second (use setlnterval). To click a button with
+code, first save the button element in your JavaScript (use useRef).
+Once you have the button element, run buttonE1em. click(
+Clicked 2 times Reset Auto Click
+(Normally, you can just update the count directly using State, instead
+of clicking the button with code. This is just to practice useRef)
+
+4i. Style the counter using this design:
+Background color: rgb(25, 135, 84)
+To center the buttons horizontally, put
+•
+the buttons in a flexbox and use
+justify—content: center;
+• To center the buttons vertically, first,
+make the flexbox the same height as
+the browser (use height: 100vh;)
+Add background-color: rgb(222, 222, 222); to the flexbox. Notice
+the default margin of 8px around the element. Remove this
+default margin from the top and bottom.
+• Now that the flexbox is the same height as the browser, center the
+elements vertically using align-items: center ;
+
+Do the next exercises in the Chatbot Project
+4j. Remove the default chat messages at the start of the app.
+• If there are no chat messages (check chatMessages. length o)
+display a welcome message (to center it, use text-align: center)
+Welcome to the chatbot project! Send a message using the textbox below.
+4k. Add a loading spinner when the Chatbot is loading a response.
+• First, make the Chatbot display a "Loading..." message before giving a
+response (see solutions for exercise 3k and 31 if you haven't done this).
+• Download the loading spinner image: https : //supersimple. dev/
+images/ loading—spinner. gif
+• In the loading message, make the message
+property an instead of 'Loading... '
+Style this With height: 40px; margin: —15px;
+
+4l. In addition to built-in hooks like useState and useEffect, we can also
+create our own, custom hooks. We'll make the auto-scroll feature a
+custom hook, so we can easily add this feature to other components.
+• Create a function useAutoScr011 (hook functions must start with use)
+• Inside a custom hook, we just use a combination of other hooks. For
+example, cut and paste the useRef( ) and useEffect() hooks from
+the ChatMessages component into useAutoScr011.
+• At the top, add a parameter, dependencies, and use this value as the
+dependency array of useEffect (since the dependency array will be
+provided from outside the hook).
+• At the end, return the ref (since the ref will be used outside the hook).
+• In the ChatMessages component, at the top, use useAutoScr011(
+Provide it with the dependency array, and use the ref that it returns.
+
+------------------------------------------------------------------------------------------
+Lesson 5 set up react project
+download node js
+run npx create-vite(version without nay space)
+it will ask you the name, framework varient etc
+vite is a tool used to set up ourr project
+vite also creates server
+
+
+In this lesson:
+1. Proper React Setup (using command line, npm, and Vite)
+2. Command Line = give commands to our computer
+3. NPM = download and use external libraries (or packages)
+4. create-vite Package = helps us create a Proper React Setup
+5. Moved our Chatbot Project into the new React Setup
+6. ESLint = highlights problems in our JavaScript code
+7. JavaScript Modules = separate our code into different files
+8. Separated each component into its own .jsx and .css files
+Lesson 5 Exercises - Proper React Setup
+5a. In your Command Line, go to the project folder react-course (you
+can either cd .. to this folder or start a new Command Line in this
+folder). Use pwd to confirm you are in the correct folder.
+• Using mkdir, create a new folder named testi
+• cd into testl and create 2 folders test2 and test3
+• The result should look like the image on the right:
+v testl
+> test2
+> test3
+5b. Using rmdir (remove directory), delete the test2 and test3 folders.
+Using cd . e, go out of the testl folder, and delete the testl folder.
+Sc. The supersimpledev package adds a command to the command line.
+Using npx, run the supersimpledev command. Follow the instructions
+from the command and send a message to the Chatbot.
+
+Sd. We'll learn how npm run dev works.
+package.json x
+•
+•
+npm run = tells the computer to look inside
+1
+2
+package.json for a section called "scripts"
+3
+dev = 100k inside "scripts" for "dev"
+and run the command on the right side
+of "dev" (which is vite).
+The vite command is added by the vite
+package. It starts the Vite Server, which
+lets us view the React website.
+5
+7
+8
+9
+10
+11
+"name": "chatbot—project" ,
+"private": true,
+"version .
+"type": "module" ,
+"scripts":
+"dev"• 'vite" ,
+"build": "vite build",
+"lint": "eslint . " ,
+"preview": "vite preview"
+Create your own npm script called "mktest" that creates a new folder
+called test, and another npm script "rmtest" that removes the folder
+test. Try npm run mktest and npm run rmtest to check that they work.
+5e. Next, try npm run lint. T IS runs t e comman eslint . w c ec s
+our files and gives a list of eslint errors. By default, there are no errors.
+Open App. jsx and rename App to Ap
+• Run npm run lint again and you should see some eslint errors
+• Rename back to App and run npm run lint. The errors should be gone
+
+5g. We'll add more features to the Chatbot Project. In ChatMessage . j sx
+try console. log(UserProfi1e1mage). Notice the result is a filepath.
+• Add a different user image to the project (use an image of yourself or
+use the image at supersimple . dev/ images/profile—l . jpg)
+• Import your image and use it as the UserProfi1eImage
+• To make the image round, add this CSS to the image: height: 45px;
+border—radius: 45px; object—fit: cover; (prevents distortion)
+5h. Using Chatbot. addResponses() we can add responses to the Chatbot.
+• In the App component, create a useEffect that only runs once. Inside,
+call addResponses and give it an object. Each property in the object is
+a message the Chatbot will respond to. Each value is the response to
+each message (it can be a string or a function that returns a string).
+• Test your code by sending some of the new messages to the Chatbot.
+
+5i. Using npm, install the dayjs package. Using
+dayjs, add a time under each message that
+shows when the message was sent. Hints:
+• TO import: import dayjs from dayjs ;
+• To get the current time (in milliseconds):
+const time = dayjs() . valueOf();
+hello chatbot
+8:34 pm
+Hello! HOW can I help you?
+8:34pm
+• To display the time as a string: dayjs(time) . format( 'h:mma ' Or if
+you use 24-hour format: dayjs(time) . format( 'HH :mm' )
+• Don't forget to save the time whenever you create a new message.
+• Also, if you have any default messages at the start of the App, make
+sure to add a time to each of the default messages.
+• Try out your code. Send some messages and check if they have times.
+
+5j. Save the messages in localStorage so they don't reset when refreshing.
+• In App, add a useEffect that runs whenever chatMessages changes.
+• Inside the useEffect, save the chat messages to localStorage using:
+local Storage. set Item( 'messages , JSON. stringify(chatMessages))
+• In usestate, load the messages from localStorage and use them as the
+starting state: JSON. parse( Ioca1Storage . getltem( 'messages ) )
+(Initially, there are no messages saved in localStorage, so you'll also
+need to use I I to set a default value if no messages exist).
+5k. Create a "Clear" button. Clicking it removes all chat messages on the
+website and updates 'messages in localStorage to C].
+import { useState } from "react";
+import { Chatbot } from "supersimpledev";
+import "./ChatInput.css";
+import dayjs from "dayjs";
+
+export function ChatInput({ chatMessages, setChatMessages }) {
+  const [inputText, setInputText] = useState("");
+  const [isLoading, setisLoading] = useState(false);
+
+  function saveInputText(event) {
+    setInputText(event.target.value);
+  }
+  function handleKeyDown(event) {
+    if (event.key === "Enter") sendMessage();
+    if (event.key === "Escape") setInputText("");
+  }
+
+  async function sendMessage() {
+    if (isLoading || inputText === "") return;
+    setisLoading(true);
+    setInputText("");
+    const newChatMessages = [
+      ...chatMessages,
+      {
+        message: inputText,
+        sender: "user",
+        id: crypto.randomUUID(),
+        time: dayjs().valueOf(),
+      },
+    ];
+    setChatMessages([
+      ...newChatMessages,
+      {
+        message: (
+          <img
+            className="LoadingSymbol"
+            src="https://supersimple.dev/images/loading-spinner.gif"
+          ></img>
+        ),
+        sender: "robot",
+        id: crypto.randomUUID(),
+      },
+    ]);
+    const response = await Chatbot.getResponseAsync(inputText);
+    setChatMessages([
+      ...newChatMessages,
+      {
+        message: response,
+        sender: "robot",
+        id: crypto.randomUUID(),
+        time: dayjs().valueOf(),
+      },
+    ]);
+
+    setInputText("");
+    setisLoading(false);
+  }
+  function clearButton() {
+    setChatMessages([]);
+  }
+  //just set the chatMessages array to empty
+  return (
+    <div className="chat-input-container">
+      <input
+        value={inputText}
+        onChange={saveInputText}
+        onKeyDown={handleKeyDown}
+        placeholder="Send a message to ChatBot"
+        size="30"
+        className="chat-input"
+      ></input>
+      <button onClick={sendMessage} className="send-button">
+        Send
+      </button>
+      <button className="Clear-button" onClick={clearButton}>
+        {" "}
+        Clear
+      </button>
+    </div>
+  );
+}
+
+import { useState, useEffect } from "react";
+// import reactLogo from "./assets/react.svg";
+// import viteLogo from "/vite.svg";
+//these were the default images
+//vite lets us import any kind of file and things on it will functin according to what file it is
+import Robotdp from "./assets/robot.png";
+import Userdp from "./assets/user.png";
+//when we import we name the componenet wihtout a curly bracket
+---
+import "./App.css";
+//to load a package from npm we use import function
+//namw without / will directly look into node modules
+import { Chatbot } from "supersimpledev";
+import { ChatInput } from "./components/ChatInput";
+//in veet we dont need to wite it jsc seperately
+//in npm best pracice is to load the parts of the external library we need from node modules
+//we do not need to load the modules using script tag
+import ChatMessages from "./components/ChatMessages";
+
+function App() {
+  const [chatMessages, setChatMessages] =
+    //since we imported useState above we dont need to write React.useState just write useState
+    useState(
+      JSON.parse(localStorage.getItem("messages")) || [
+        {
+          // message: "hello",
+          // sender: "user",
+          // id: "id1",
+        },
+      ],
+    );
+    //store the stuff in local storage
+
+  useEffect(() => {
+    Chatbot.addResponses({
+      goodbye: "Goodbye. Have a great day!",
+      "give me a unique id": function () {
+        return `Sure! Heres a unique id : ${crypto.randomUUID()}`;
+      },
+    });
+  }, []);//add some more messages and response in this function
+
+  useEffect(() => {
+    localStorage.setItem("messages", JSON.stringify(chatMessages));
+  }, [chatMessages]);
+  return (
+    <div className="app-container">
+      {chatMessages.length === 0 && (
+        <p className="WelcomeMessage">
+          Welcome to the chatbot project! Send a message using text Box
+        </p>
+      )}
+      <ChatMessages chatMessages={chatMessages} />
+      <ChatInput
+        chatMessages={chatMessages}
+        setChatMessages={setChatMessages}
+      ></ChatInput>
+    </div>
+  );
+}
+
+export default App;
+---

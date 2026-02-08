@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+    <style>
+      .button-on {
+        background-color: rgb(25, 135, 84);
+        padding: 15px 20px;
+        color: white;
+        border-radius: 10px;
+        border-width: 1px;
+        border-color: white;
+        cursor: pointer;
+      }
+      .button-off {
+        background-color: rgb(220, 53, 69);
+        padding: 15px 20px;
+        color: white;
+        border-radius: 10px;
+        border-width: 1px;
+        border-color: white;
+        cursor: pointer;
+      }
+      .container {
+        display: flex;
+        justify-content: flex-end;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function ButtonChange() {
+        const [isButtonOn, setButton] = React.useState(true);
+        function clickHandler() {
+          setButton(!isButtonOn);
+        }
+
+        const curr = isButtonOn ? (
+          <button className="button-on" onClick={clickHandler}>
+            ON
+          </button>
+        ) : (
+          <button className="button-off" onClick={clickHandler}>
+            OFF
+          </button>
+        );
+
+        return <div className="container">{curr}</div>;
+      }
+
+      function App() {
+        return <ButtonChange></ButtonChange>;
+      }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>

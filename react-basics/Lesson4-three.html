@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      function Time() {
+        const [currtime, setCurrTime] = React.useState(
+          dayjs().format("HH:mm:ss"),
+        );
+        React.useEffect(() => {
+          setInterval(() => {
+            setCurrTime(dayjs().format("HH:mm:ss"));
+            console.log("hello");
+          }, 1000);
+        }, []);
+        return <p>Current Time: {currtime}</p>;
+      }
+      function App() {
+        return <Time />;
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App></App>);
+    </script>
+  </body>
+</html>

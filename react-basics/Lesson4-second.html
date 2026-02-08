@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <style>
+    .Button {
+      background-color: rgb(0, 123, 255);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-left: 10px;
+      margin-top: 10px;
+      border-color: rgb(0, 123, 255);
+    }
+    .TextBox {
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-left: 10px;
+      margin-top: 10px;
+      margin-right: 10px;
+    }
+    .Text {
+      margin-left: 10px;
+      font-size: 20px;
+    }
+    .TextBox:focus {
+      outline: none;
+      border: 3px solid blue;
+    }
+  </style>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function Paragraph() {
+        return <p className="Text">Hello, welcome to my website</p>;
+      }
+      function Button() {
+        return (
+          <>
+            <button className="Button">Login</button>
+            <button className="Button">Sign up</button>
+          </>
+        );
+      }
+      function TextBox({ buttonPressed, clickhandler }) {
+        return (
+          <>
+            <div>
+              <input placeholder="Email" className="TextBox"></input>
+            </div>
+            <div>
+              <input
+                placeholder="Password"
+                className="TextBox"
+                type={buttonPressed ? "text" : "password"}
+              ></input>
+              <button onClick={clickhandler}>
+                {buttonPressed ? "hide" : "show"}
+              </button>
+            </div>
+          </>
+        );
+      }
+      function LoginForm() {
+        const [buttonPressed, setButtonPressed] = React.useState(false);
+        function clickhandler() {
+          setButtonPressed(!buttonPressed);
+        }
+
+        return (
+          <>
+            <Paragraph></Paragraph>
+            <TextBox
+              buttonPressed={buttonPressed}
+              clickhandler={clickhandler}
+            ></TextBox>
+            <Button></Button>
+          </>
+        );
+      }
+      function App() {
+        return <LoginForm></LoginForm>;
+      }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
