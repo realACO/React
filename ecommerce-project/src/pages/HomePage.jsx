@@ -3,17 +3,14 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Header } from "../Components/Header";
 import checkmark from "../assets/images/icons/checkmark.png";
-export function HomePage() {
+export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
+
   useEffect(() => {
     // dont need to write http://localhost:3000
     //we can create a shortcut in vite.confid.js
     axios.get("/api/products").then((response) => {
       setProducts(response.data);
-    });
-    axios.get("/api/cart-items").then((response) => {
-      setCart(response.data);
     });
   }, []);
   return (
