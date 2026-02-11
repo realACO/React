@@ -2166,4 +2166,128 @@ and message "Page not found" (style it however you want).
 • Create a with (this matches any_ URL path), set the
 element to your 404 page. Add this route to the bottom of (if
 the URL does not match any other route, it will display your 404 page).
+--------------------------------------------------------------------------------
+Lesson 7
 
+in order to load html for each item from a json file we return a map function that maps from the json file
+import "./HomePage.css";
+import { Header } from "../Components/Header";
+import checkmark from "../assets/images/icons/checkmark.png";
+import { products } from "../../starting-code/data/products";
+export function HomePage() {
+  return (
+    <>
+      <title>HomePage</title>
+      <link rel="icon" type="image/svg+xml" href="home-favicon.png"></link>
+      <Header></Header>
+      <div className="home-page">
+        <div class="products-grid">
+          {products.map((product) => {
+            return (
+              <div key={product.id} class="product-container">
+                <div class="product-image-container">
+                  <img class="product-image" src={product.image} />
+                </div>
+
+                <div class="product-name limit-text-to-2-lines">
+                  {product.name}
+                </div>
+
+                <div class="product-rating-container">
+                  <img
+                    class="product-rating-stars"
+                    src={`images/ratings/rating-${product.rating.stars * 10}.png`}
+                  />
+                  <div class="product-rating-count link-primary">
+                    {product.rating.count}
+                  </div>
+                </div>
+
+                <div class="product-price">
+                  ${(product.priceCents / 100).toFixed(2)}
+                </div>
+
+                <div class="product-quantity-container">
+                  <select>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+
+                <div class="product-spacer"></div>
+
+                <div class="added-to-cart">
+                  <img src={checkmark} />
+                  Added
+                </div>
+
+                <button class="add-to-cart-button button-primary">
+                  Add to Cart
+                </button>
+              </div>
+            );
+          })}
+
+          <div class="product-container">
+            <div class="product-image-container">
+              <img
+                class="product-image"
+                src="images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg"
+              />
+            </div>
+
+            <div class="product-name limit-text-to-2-lines">
+              Adults Plain Cotton T-Shirt - 2 Pack
+            </div>
+
+            <div class="product-rating-container">
+              <img
+                class="product-rating-stars"
+                src="images/ratings/rating-45.png"
+              />
+              <div class="product-rating-count link-primary">56</div>
+            </div>
+
+            <div class="product-price">$7.99</div>
+
+            <div class="product-quantity-container">
+              <select>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+
+            <div class="product-spacer"></div>
+
+            <div class="added-to-cart">
+              <img src={checkmark} />
+              Added
+            </div>
+
+            <button class="add-to-cart-button button-primary">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+//we will be adding the backend to our projestcurrently we us a json file to store all the products but large companis store it in another computer or server in their office this computer sende the info to the site and its called
