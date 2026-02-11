@@ -3,6 +3,23 @@ import { Header } from "../Components/Header";
 import checkmark from "../assets/images/icons/checkmark.png";
 import { products } from "../../starting-code/data/products";
 export function HomePage() {
+  //fetch is a build in function provided by javascript
+  fetch("http://localhost:3000/api/products")
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      console.log(data);
+    });
+  //respponse also has a inbuild function called ,json, its  a asynchronous function that return a promise to we can also use .then function in it
+  //inside it we will find the data of the jason
+  // response.json().then((data) => {
+  //   console.log(data);
+  // });
+  //if there is a nested then statement we can make teh statement small bu returnnin gresponse.json
+  //and moving the code after then outside
+  //fetch return s a promise and a promise lets us wait for the asuynchronous code to finish
+  //it has a function called .then() inside it  we pass a arrow fucntion
   return (
     <>
       <title>HomePage</title>
