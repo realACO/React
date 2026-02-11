@@ -1,14 +1,22 @@
 import "./HomePage.css";
 import axios from "axios";
+import { useEffect, useState } from "react";
 import { Header } from "../Components/Header";
 import checkmark from "../assets/images/icons/checkmark.png";
-import { products } from "../../starting-code/data/products";
+// import { products } from "../../starting-code/data/products";
+// dont need to import products as we will be suing out backend server to generate the stuff we need
 export function HomePage() {
+  const [products, setProducts] = useState([]);
+
   //fetch is a build in function provided by javascript
   //istead of fetch use axios.get
-  axios.get("http://localhost:3000/api/products").then((response) => {
-    console.log(response.data);
-  });
+  useEffect(() => {
+    axios.get("http://localhost:3000/api/products").then((response) => {
+      setProducts(response.data);
+    });
+  }, []);
+  //empty array means this code only runs once
+  //we will pust it inside a useEffect so that whenever the page represhes, no new request is sent again
   // fetch("http://localhost:3000/api/products")
   //   .then((response) => {
   //     return response.json();
