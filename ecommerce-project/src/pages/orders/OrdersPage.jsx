@@ -1,10 +1,10 @@
 import axios from "axios";
 import dayjs from "dayjs";
 import { useState, useEffect, Fragment } from "react";
-import { formatMoney } from "../utils/money";
+import { formatMoney } from "../../utils/money";
 import "./OrdersPage.css";
-import { Header } from "../Components/Header";
-import buyagain from "../assets/images/icons/buy-again.png";
+import { Header } from "../../Components/Header";
+import buyagain from "../../assets/images/icons/buy-again.png";
 export function OrdersPage({ cart }) {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
