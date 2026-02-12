@@ -1,5 +1,5 @@
 import { HomePage } from "./pages/HomePage";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { Routes, Route } from "react-router";
 import "./App.css";
@@ -10,13 +10,15 @@ import { PageNotFound } from "./pages/PageNotFound";
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get("/api/cart-items").then((response) => {
+    //this is a query parameter it lets us add additional parameters to our request
+    //backend will expland the cart with product details
+    axios.get("/api/cart-items?expand=product").then((response) => {
       setCart(response.data);
     });
   }, []);
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} />} />;
+      <Route index element={<HomePage cart={cart} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="/orders" element={<OrdersPage />} />
       <Route path="/tracking" element={<TrackPackage />} />
