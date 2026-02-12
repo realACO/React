@@ -10,11 +10,13 @@ import { PageNotFound } from "./pages/PageNotFound";
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
+    const getCartData = async () => {
+      const response = await axios.get("/api/cart-items?expand=product");
+      setCart(response.data);
+    };
     //this is a query parameter it lets us add additional parameters to our request
     //backend will expland the cart with product details
-    axios.get("/api/cart-items?expand=product").then((response) => {
-      setCart(response.data);
-    });
+    getCartData();
   }, []);
   return (
     <Routes>
