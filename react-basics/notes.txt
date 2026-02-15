@@ -2446,3 +2446,50 @@ export function HomePage() {
     </>
   );
 }
+
+
+In this lesson:
+1. Backend = manages the data
+2. Set up a backend for our project
+3. Data Fetching
+4. axios = easier way to make requests to the backend
+5. Generate the HTML using data from the backend
+6. Separated into smaller components
+7. Async Await = write asynchronous code like normal code
+
+Lesson 7 Exercises - Backend, Data Fetching, Async Await
+7a. In Orderspage.jsx, use async await to load the data instead of promise.
+7b. In OrderSummary.jsx, separate the cart item details into a component:
+• Create a new component named CartltemDetails.
+• Move <img and <div
+into this new component.
+• Hint: you'll need to use a fragment <></> since you'll be returning
+multiple elements from the component.
+7c. In OrderSummary.jsx, separate the delivery-date into a component:
+• Create a new component named DeliveryDate. Move the code that
+finds the selectedDeliveryOption into the component as well.
+7d. We saw useEffect runs twice due to <StrictMode>. In main.jsx,
+temporarily remove <StrictMode> and check that useEffect runs once.
+• Running twice helps us catch bugs. (Running useEffect twice should
+result in the same HTML being rendered. This is called idempotency).
+• This only happens in development. In production (the website is on the
+Internet), doesn't do anything. Add back.
+7e. In Orderspage.jsx, separate the <div into
+its own component, named OrdersGrid.
+7f. In OrdersGrid, separate the <div and
+<div into their own components.
+7g. In CheckoutPage, separate the header into a component (did this in
+lesson 6 exercises). Pass in the cart as a prop, display the total quantity.
+
+We'll display the tracking page using data from the backend. First, make
+sure you created the TrackingPage component and added it to the Router
+(see exercise 6h solution).
+7h. Open the orders page in the browser and click a
+Track package
+"Track package" button. The tracking page will
+not work because there's a <Header /> in the page and it needs the
+cart. Pass the cart into <Header /> using a prop. Check the page works.
+7i. Find the "Track package" button in the code. It links to "/tracking".
+Update this so it links to
+(insert the order and product ids into the string). Click "Track package",
+and notice the order id and product id are now in the URI.
