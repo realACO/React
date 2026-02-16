@@ -2741,3 +2741,24 @@ array. Values from outside of useEffect should be in dependency array).
 the initial value Of the search state. Try it out to see if search bar works!
 
 -------------------------------------------------------------------------
+Lesson 9 
+using automated test to check react code
+// we will use jest and vtest
+many types of test
+one is unit test- where we just test on epiece of code
+go the the file that you want to check make another file that ends with .test.js
+//2 methods in it that is it and expect
+//npm install vitest@(version)
+import { it, expect } from "vitest";
+import { formatMoney } from "./money";
+
+it("formats 1999 cents as $19.99", () => {
+  expect(formatMoney(1999)).toBe("$19.99");
+});
+
+
+//mpx run vitest
+describe('formatMoney',()=>{
+    
+})
+move all the tets here
