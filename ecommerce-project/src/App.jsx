@@ -7,6 +7,7 @@ import { CheckoutPage } from "./pages/checkout/CheckoutPage";
 import { OrdersPage } from "./pages/orders/OrdersPage";
 import { TrackPackage } from "./pages/TrackPackage";
 import { PageNotFound } from "./pages/PageNotFound";
+window.axios = axios;
 function App() {
   const [cart, setCart] = useState([]);
   const getCartData = async () => {
@@ -26,7 +27,10 @@ function App() {
         path="/checkout"
         element={<CheckoutPage cart={cart} getCartData={getCartData} />}
       />
-      <Route path="/orders" element={<OrdersPage cart={cart} />} />
+      <Route
+        path="/orders"
+        element={<OrdersPage cart={cart} getCartData={getCartData} />}
+      />
       <Route
         path="/tracking/:orderId/:productId"
         element={<TrackPackage cart={cart} />}
