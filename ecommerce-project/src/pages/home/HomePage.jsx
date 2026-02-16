@@ -3,7 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Header } from "../../Components/Header";
 import { ProductsGrid } from "./ProductsGrid";
-export function HomePage({ cart }) {
+export function HomePage({ cart, getCartData }) {
   const [products, setProducts] = useState([]);
 
   //inside useEffect we cant directly use await function
@@ -26,7 +26,10 @@ export function HomePage({ cart }) {
       <link rel="icon" type="image/svg+xml" href="home-favicon.png"></link>
       <Header cart={cart}></Header>
       <div className="home-page">
-        <ProductsGrid products={products}></ProductsGrid>
+        <ProductsGrid
+          products={products}
+          getCartData={getCartData}
+        ></ProductsGrid>
       </div>
     </>
   );
