@@ -14,8 +14,6 @@ function App() {
     setCart(response.data);
   };
   useEffect(() => {
-    //this is a query parameter it lets us add additional parameters to our request
-    //backend will expland the cart with product details
     getCartData();
   }, []);
   return (

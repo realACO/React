@@ -27,8 +27,6 @@ export function DeliveryOptions({ deliveryOptions, getCartData, cartItem }) {
               type="radio"
               checked={deliveryOption.id === cartItem.deliveryOptionId}
               onChange={() => {}}
-              //whenever we use checked property we have to use a onChange property with it
-              //here we use onClick before we dont actuall need onchange so we pass empty function in onChange
               className="delivery-option-input"
               name={`delivery-option-${cartItem.productId}`}
             />

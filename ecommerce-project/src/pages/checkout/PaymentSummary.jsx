@@ -6,8 +6,7 @@ export function PaymentSummary({ paymentSummary, getCartData }) {
   const createOrder = async () => {
     await axios.post("/api/orders");
     await getCartData();
-    navigate("/orders"); //to redirect to orders page after placing an order
-    //navigate is not asynchronous so we dont need to wait for it to finish
+    navigate("/orders");
   };
   return (
     <div className="payment-summary">

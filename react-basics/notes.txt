@@ -2540,3 +2540,99 @@ Lesson 8
   //when backend receiver the request it looks at both type and  url path to decide what to do
   //there are 4 types of request
   //get post, put(update some data), delete
+
+
+
+import { Product } from "./Product";
+export function ProductsGrid({ products, getCartData }) {
+  return (
+    <div className="products-grid">
+      {products.map((product) => {
+        //we wanted seperate useState for ecah maped item since we cant place useState here we will make a seperate componenet for it and and use useState on top of it
+        return (
+          <Product
+            key={product.id}
+            product={product}
+            getCartData={getCartData}
+          ></Product>
+        );
+      })}
+    </div>
+  );
+}
+
+//sometimes we cant use normal fragment because as we loop through the map we need to assigned the returned container with a key value
+//so we import fragment
+
+
+onChange={selectQuantity}
+//this is how controlled inputs work
+const selectQuantity = (event) => {
+  const quantitySelected = Number(event.target.value);
+  setQuantity(quantitySelected);
+};
+
+
+const [products, setProducts] = useState([]);
+
+  //inside useEffect we cant directly use await function
+  // so we make another function inside that function and retun it once
+  useEffect(() => {
+    const getHomeData = async () => {
+      const response = await axios.get("/api/products");
+      setProducts(response.data);
+    };
+    // dont need to write http://localhost:3000
+    //we can create a shortcut in vite.confid.js
+
+    //async await lets us write asynchronous code in a normal form
+    //we dont need to write .then if we use it
+    getHomeData();
+  }, []);
+
+
+const navigate = useNavigate();
+  const createOrder = async () => {
+    await axios.post("/api/orders");
+    await getCartData();
+    navigate("/orders"); //to redirect to orders page after placing an order
+    //navigate is not asynchronous so we dont need to wait for it to finish
+  };
+  //import navigate from react-router
+
+
+checked={deliveryOption.id === cartItem.deliveryOptionId}
+              onChange={() => {}}
+              //whenever we use checked property we have to use a onChange property with it
+              //here we use onClick before we dont actuall need onchange so we pass empty function in onChange
+
+
+useEffect(() => {
+    const getCheckoutData = async () => {
+      let response = await axios.get(
+        "/api/delivery-options?expand=estimatedDeliveryTime",
+      );
+      setDeliveryOptions(response.data);
+
+      response = await axios.get("/api/payment-summary");
+      setPaymentSummary(response.data);
+    };
+
+    getCheckoutData();
+  }, [cart]);
+  //after every vhnage in cart we want to reload the payment summary so in dependency array we just pass cart
+
+  useEffect(() => {
+    //this is a query parameter it lets us add additional parameters to our request
+    //backend will expland the cart with product details
+    getCartData();
+  }, []);
+
+  In this lesson:
+I. Data Mutation = update data in the backend
+2. Types of requests: GET, POST, PUT, DELETE
+3. POST request: add products to the cart, create an order
+4. PUT request: update the cart
+5. DELETE request: delete a product from the cart
+6. Dependency Array to update the payment summary
+7. useNavigate = navigate to another page using our code

@@ -7,8 +7,6 @@ import { Header } from "../Components/Header";
 import { Link } from "react-router";
 export function TrackPackage({ cart }) {
   const { orderId, productId } = useParams();
-  // console.log(orderId);
-  // console.log(productId);
   const [order, setOrder] = useState(null);
   useEffect(() => {
     const fetchTrackingData = async () => {

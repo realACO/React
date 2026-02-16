@@ -7,8 +7,6 @@ export function OrderDetailGrid({ order }) {
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
         return (
-          //we cant use normal fragment because as we loop through the map we need to assigned the returned container with a key value
-          //so we import fragment
           <Fragment key={orderProduct.product.id}>
             <div className="product-image-container">
               <img src={orderProduct.product.image} />

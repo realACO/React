@@ -21,7 +21,6 @@ export function CheckoutPage({ cart, getCartData }) {
 
     getCheckoutData();
   }, [cart]);
-  //after every vhnage in cart we want to reload the payment summary so in dependency array we just pass cart
   return (
     <>
       <title>Checkout</title>
