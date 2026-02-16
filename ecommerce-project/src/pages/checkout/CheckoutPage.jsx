@@ -37,7 +37,10 @@ export function CheckoutPage({ cart, getCartData }) {
             getCartData={getCartData}
             cart={cart}
           ></OrderSummary>
-          <PaymentSummary paymentSummary={paymentSummary}></PaymentSummary>
+          <PaymentSummary
+            paymentSummary={paymentSummary}
+            getCartData={getCartData}
+          ></PaymentSummary>
         </div>
       </div>
     </>

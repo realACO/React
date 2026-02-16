@@ -1,5 +1,14 @@
 import { formatMoney } from "../../utils/money";
-export function PaymentSummary({ paymentSummary }) {
+import axios from "axios";
+import { useNavigate } from "react-router";
+export function PaymentSummary({ paymentSummary, getCartData }) {
+  const navigate = useNavigate();
+  const createOrder = async () => {
+    await axios.post("/api/orders");
+    await getCartData();
+    navigate("/orders"); //to redirect to orders page after placing an order
+    //navigate is not asynchronous so we dont need to wait for it to finish
+  };
   return (
     <div className="payment-summary">
       <div className="payment-summary-title">Payment Summary</div>
@@ -43,7 +52,10 @@ export function PaymentSummary({ paymentSummary }) {
         </>
       )}
 
-      <button className="place-order-button button-primary">
+      <button
+        className="place-order-button button-primary"
+        onClick={createOrder}
+      >
         Place your order
       </button>
     </div>
