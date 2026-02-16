@@ -2521,3 +2521,22 @@ style={{ width: Refresh, and check that
 the progress bar now reflects the delivery percent.
 • Temporarily update timePassedMs to totalDe1iveryTimeMs * o. 3 and
 refresh. Check that the progress bar is updated. Change it back after.
+
+
+-------------------------------------------------------------------------------------
+Lesson 8
+  const addToCart = async () => {
+    await axios.post("/api/cart-items", {
+      productId: product.id,
+      // quantity: quantity,
+      quantity,
+      //both of the above lines are same
+    });
+    await getCartData(); //we get the getCartData function from the app.jsx as a prop so that we can use it here as a function each time we update the cart-items
+    //used to create data in backend
+    //we send request to backend to add this body to the cart
+  };
+  //each axios has its own type as well when we sue get the axios had type GET
+  //when backend receiver the request it looks at both type and  url path to decide what to do
+  //there are 4 types of request
+  //get post, put(update some data), delete

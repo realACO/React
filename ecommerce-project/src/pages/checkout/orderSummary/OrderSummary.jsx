@@ -1,7 +1,7 @@
 import { CartItemDetails } from "./CartItemDetails";
 import { DeliveryOptions } from "../DeliveryOptions";
 import { DeliveryDate } from "./DeliveryDate";
-export function OrderSummary({ deliveryOptions, cart }) {
+export function OrderSummary({ deliveryOptions, getCartData, cart }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -22,6 +22,7 @@ export function OrderSummary({ deliveryOptions, cart }) {
 
                 <DeliveryOptions
                   deliveryOptions={deliveryOptions}
+                  getCartData={getCartData}
                   cartItem={cartItem}
                 ></DeliveryOptions>
               </div>

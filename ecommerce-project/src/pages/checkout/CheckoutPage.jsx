@@ -5,7 +5,7 @@ import { CheckoutHeader } from "./CheckoutHeader";
 import { OrderSummary } from "./orderSummary/OrderSummary";
 import { PaymentSummary } from "./PaymentSummary";
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart, getCartData }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
   useEffect(() => {
@@ -20,7 +20,8 @@ export function CheckoutPage({ cart }) {
     };
 
     getCheckoutData();
-  }, []);
+  }, [cart]);
+  //after every vhnage in cart we want to reload the payment summary so in dependency array we just pass cart
   return (
     <>
       <title>Checkout</title>
@@ -33,6 +34,7 @@ export function CheckoutPage({ cart }) {
         <div className="checkout-grid">
           <OrderSummary
             deliveryOptions={deliveryOptions}
+            getCartData={getCartData}
             cart={cart}
           ></OrderSummary>
           <PaymentSummary paymentSummary={paymentSummary}></PaymentSummary>

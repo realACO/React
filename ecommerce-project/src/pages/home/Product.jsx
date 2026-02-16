@@ -8,13 +8,9 @@ export function Product({ product, getCartData }) {
   const addToCart = async () => {
     await axios.post("/api/cart-items", {
       productId: product.id,
-      // quantity: quantity,
       quantity,
-      //both of the above lines are same
     });
-    await getCartData(); //we get the getCartData function from the app.jsx as a prop so that we can use it here as a function each time we update the cart-items
-    //used to create data in backend
-    //we send request to backend to add this body to the cart
+    await getCartData();
   };
 
   const selectQuantity = (event) => {
