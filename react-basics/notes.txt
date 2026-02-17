@@ -2793,6 +2793,7 @@ import { Product } from "./Product";
 import { userEvent } from "@testing-library/user-event";
 import axios from "axios";
 
+//these mocks dont change the backend but can use them to chekc if its working
 vi.mock("axios");
 
 describe("Product component", () => {
