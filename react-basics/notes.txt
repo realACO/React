@@ -2762,3 +2762,27 @@ describe('formatMoney',()=>{
     
 })
 move all the tets here
+
+//integration test usually done to test componenets
+werender comonents instead of running then to test them
+//more packages required to save them
+npm install --save-dev @testing-library/react@16.3.0 @testing-library/jest-dom@6.6.3 @testing-library/user-event@14.6.1 jsdom@26.1.0
+//also need to make some config files
+
+make a vitest.config.js beside normal config files
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./setupTests.js",
+  },
+});
+put this code in it
+
+//make setupTests.js also
+and add this code
+import "@testing-library/jest-dom";
