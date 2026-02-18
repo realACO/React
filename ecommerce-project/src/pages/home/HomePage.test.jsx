@@ -15,6 +15,7 @@ vi.mock("axios");
 //mock so that no real api calls happen
 describe("HomePage component", () => {
   let getCartData;
+  let user;
 
   beforeEach(() => {
     getCartData = vi.fn();
@@ -54,6 +55,7 @@ describe("HomePage component", () => {
         };
       }
     });
+    user = userEvent.setup();
   });
 
   it("displays the products correct", async () => {
@@ -78,5 +80,39 @@ describe("HomePage component", () => {
     expect(
       within(productContainers[1]).getByText("Intermediate Size Basketball"),
     ).toBeInTheDocument();
+  });
+
+  it("adds a product to cart", async () => {
+    render(
+      <MemoryRouter>
+        <HomePage cart={[]} getCartData={getCartData} />
+      </MemoryRouter>,
+    );
+    const productContainers = await screen.findAllByTestId("product-container");
+    const quantitySelector1 = within(productContainers[0]).getByTestId(
+      "product-quantity-selector",
+    );
+    await user.selectOptions(quantitySelector1, "2");
+    const addToCartButton1 = within(productContainers[0]).getByTestId(
+      "add-to-cart-button",
+    );
+    await user.click(addToCartButton1);
+    const quantitySelector2 = within(productContainers[1]).getByTestId(
+      "product-quantity-selector",
+    );
+    await user.selectOptions(quantitySelector2, "3");
+    const addToCartButton2 = within(productContainers[1]).getByTestId(
+      "add-to-cart-button",
+    );
+    await user.click(addToCartButton2);
+    expect(axios.post).toHaveBeenNthCalledWith(1, "/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 2,
+    });
+    expect(axios.post).toHaveBeenNthCalledWith(2, "/api/cart-items", {
+      productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 3,
+    });
+    expect(getCartData).toHaveBeenCalledTimes(2);
   });
 });

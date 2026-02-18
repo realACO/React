@@ -2852,3 +2852,154 @@ describe("Product component", () => {
     expect(getCartData).toHaveBeenCalled();
   });
 });
+
+import axios from "axios";
+import { it, expect, describe, vi, beforeEach } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { HomePage } from "./HomePage";
+import { userEvent } from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+//header should be inside router because the hompage has a header componenet that uses Link and inorder to use link we have to use ReactRouter
+
+//describe-groups related tests
+//it defines single test case
+//expect- make assursions
+//vi- vitest mocking spying utility
+//beforeEach- runs setup code before each test
+vi.mock("axios");
+//mock so that no real api calls happen
+describe("HomePage component", () => {
+  let getCartData;
+
+  beforeEach(() => {
+    getCartData = vi.fn();
+
+    //whenever aios.get is called this function will be called
+    //int this fake functin we should match what axoios .get actually returns
+    //here its the objext that have a array of data in it
+
+    //since the original get function is a async function we need to eigther Promise,resolve or make the fuction used inside a async function
+    axios.get.mockImplementation(async (urlPath) => {
+      if (urlPath === "/api/products") {
+        return {
+          data: [
+            {
+              id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+              image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+              name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+              rating: {
+                stars: 4.5,
+                count: 87,
+              },
+              priceCents: 1090,
+              keywords: ["socks", "sports", "apparel"],
+            },
+            {
+              id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+              image: "images/products/intermediate-composite-basketball.jpg",
+              name: "Intermediate Size Basketball",
+              rating: {
+                stars: 4,
+                count: 127,
+              },
+              priceCents: 2095,
+              keywords: ["sports", "basketballs"],
+            },
+          ],
+        };
+      }
+    });
+  });
+
+  it("displays the products correct", async () => {
+    //ender id used to render react component
+    render(
+      <MemoryRouter>
+        <HomePage cart={[]} getCartData={getCartData} />
+      </MemoryRouter>,
+    );
+
+    //screen is used to access the rendered component
+    const productContainers = await screen.findAllByTestId("product-container");
+
+    expect(productContainers.length).toBe(2);
+
+    expect(
+      within(productContainers[0]).getByText(
+        "Black and Gray Athletic Cotton Socks - 6 Pairs",
+      ),
+    ).toBeInTheDocument();
+    //within lets us find a element within or inside a element
+    expect(
+      within(productContainers[1]).getByText("Intermediate Size Basketball"),
+    ).toBeInTheDocument();
+  });
+});
+In this lesson:
+I. Automated tests with Vitest
+2. unit test = test 1 piece of the code
+3. it(), expect(), describe()
+4. Integration tests = test multiple pieces of code
+5. Test a component (using render and screen)
+6. Mock = fake version of a function / package
+7. Mock the implementation = make a mock do whatever
+we want
+
+9a. Add a test for formatMoney and check if it works with the number O
+(the result should be '$0.00').
+9b. Add a test for formatMoney and check if it works with negative
+numbers like -999 and -100 (the result should be '-$9.99' and '-$1.00')
+• Your test will fail at first. Read the output of vitest to see why it failed.
+• Modify formatMoney so the test passes.
+9c. Add a test for the Product component to test if it can select a quantity.
+• Cet the quantity selector from the screen (add a test id first) and save it
+in a variable called quantitySeIector
+• expect() has another method called .toHaveVa1ue(va1ue). use this to
+check that the quantity selector has the value ' I '
+
+9g. Add a test for the HomePage and test if the Add to Cart buttons work.
+• First, find all the product-containers on the page.
+• To get the Add to Cart button inside the first product container, use:
+within(productContainersC O] ) • getByTestId(
+•••)
+• Click the first Add to Cart button. Then, get the Add to Cart button in
+the second product container and click it as well.
+• After clicking both buttons, the code should have called axios. post
+twice. expect(axios. post) . toHaveBeenNthCa11edWith(1
+, ) to
+check the values that axios. post received for the first call. Then, check
+the values for the second call (use the same method, but with 2).
+• Check loadCart was called twice using .toHaveBeenCa11edTimes(2)
+
+9h. Continuing from the previous exercise, before clicking Add to Cart, get
+the quantity selector for each product and update the quantities.
+• For the first product, update the quantity to '2 '
+• For the second product, update the quantity to ' 3 '
+• Check that axios. post received the correct quantity for each product.
+9i. Create an integration test for the PaymentSummary component.
+• We can get a sample payment summary from the backend (open
+localhost : 3000/ api/payment—summary in the browser).
+• PaymentSummary uses useNavigate so it needs to be inside a router.
+• When checking the dollar amounts, add a test id to each payment
+summary row. Inside each row, search for the correct dollar amount.
+• Another solution is to use expect(element). toHaveTextContent( )
+this checks if an element has a specific text inside (try this solution too).
+
+9j. Add a test for PaymentSummary that clicks the "Place Order" button.
+• This runs axios. post, loadCart, and navigate. Mock axios and
+loadCart, and check that they received the correct values.
+• We don't need to mock navigate since we're using a
+Instead, we can just run navigate and check the URL Path of the page.
+• Import useLocation from react—router, create a new component
+called Location, and inside do: const location = useLocation( ) ;
+• Return <div
+from this component (location. pathname contains the URL Path).
+When rendering, put <Location /> beside the
+• After clicking Place Order, check <Location /> has the text ' /orders '
+9k.
+Optional: Add tests to the rest of the components (except App. j sx).
+This is optional / just for practice (see description for sample solutions).
+
+---------------------------------------------------------------------
+Lesson 10 
+Deploying
