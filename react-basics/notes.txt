@@ -3003,3 +3003,19 @@ This is optional / just for practice (see description for sample solutions).
 ---------------------------------------------------------------------
 Lesson 10 
 Deploying
+
+ec2 in aws- lets us rent a computer of aws
+ec2 Beanstalk- rents a computer but also installs other components that we need in the program
+
+npm run build- used to convert all of your jsx code to javascript
+for deployment in a compressed format
+
+design backend in a way that if you run npm run zip it converts all your into a zip fle in the bakend foder
+
+vite has a command npm run builtit compress and convert all your code from jsx to js and compresss it into a single file
+
+it stores it in dist folder
+we move dist folder inside out backend folder then we run npm run zip
+this zip folder is going to be the folder that we upload in the aws platform
+
+you can make changes to vsconfig.js in such a way that whenever build command is called it makes folder in backend flder
