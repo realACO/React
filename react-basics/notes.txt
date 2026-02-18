@@ -3033,3 +3033,12 @@ In this lesson:
 ---------------------------------------------------------
 on top of javascript typescript provides additinal features like custom types for variables etc 
 automatic type detection is also there
+
+In this lesson:
+1. Updates in the new version of React
+2. React Compiler = automatically optimize our React code
+3. Set up TypeScript React project using create-vite
+4. Intro to TypeScript (type checking, type inference)
+5. Converted ecommerce project to TypeScript
+6. Intro to TypeScript with React
+7. Intro to Al with React
