@@ -4,7 +4,15 @@ import searchicon from "../assets/images/icons/search-icon.png";
 import mobilelogowhite from "../assets/images/mobile-logo-white.png";
 import { useState } from "react";
 import { NavLink, useNavigate, useSearchParams } from "react-router";
-export function Header({ cart }) {
+
+type HeaderProps = {
+  cart: {
+    productId: string;
+    quantity: number;
+    deliveryOptionId: string;
+  }[];
+};
+export function Header({ cart }: HeaderProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const searchText = searchParams.get("search");
