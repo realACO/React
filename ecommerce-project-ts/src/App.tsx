@@ -1,35 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
+import { HomePage } from "./pages/home/HomePage";
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { Routes, Route } from "react-router";
+import "./App.css";
+import { CheckoutPage } from "./pages/checkout/CheckoutPage";
+import { OrdersPage } from "./pages/orders/OrdersPage";
+import { TrackPackage } from "./pages/TrackPackage";
+import { PageNotFound } from "./pages/PageNotFound";
+// window.axios = axios;
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [cart, setCart] = useState([]);
+  const getCartData = async () => {
+    const response = await axios.get("/api/cart-items?expand=product");
+    setCart(response.data);
+  };
+  useEffect(() => {
+    getCartData();
+  }, []);
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Routes>
+      <Route
+        index
+        element={<HomePage cart={cart} getCartData={getCartData} />}
+      />
+      <Route
+        path="/checkout"
+        element={<CheckoutPage cart={cart} getCartData={getCartData} />}
+      />
+      <Route
+        path="/orders"
+        element={<OrdersPage cart={cart} getCartData={getCartData} />}
+      />
+      <Route
+        path="/tracking/:orderId/:productId"
+        element={<TrackPackage cart={cart} />}
+      />
+      <Route path="*" element={<PageNotFound cart={cart} />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
